@@ -20,6 +20,35 @@ namespace MercadoPago.Client.Order
         /// <seealso cref="OrderRefundTransactionRequest"/>
         public IList<OrderRefundTransactionRequest> Transactions { get; set; }
 
+        /// <remarks>
+        /// Partial refunds serialize as <c>transactions</c> array items containing
+        /// <c>id</c> and <c>amount</c>. Split receiver IDs belong in a transaction's
+        /// <c>splits</c> items, not in the transaction itself.
+        /// </remarks>
+    }
+
+    /// <summary>
+    /// A transaction and amount for a partial order refund.
+    /// </summary>
+    public class OrderPartialRefundTransactionRequest : OrderRefundTransactionRequest
+    {
+        /// <summary>
+        /// Identifier of the payment transaction to refund.
+        /// </summary>
+        public new string Id
+        {
+            get => base.Id;
+            set => base.Id = value;
+        }
+
+        /// <summary>
+        /// Amount to refund, expressed as a decimal string.
+        /// </summary>
+        public new string Amount
+        {
+            get => base.Amount;
+            set => base.Amount = value;
+        }
     }
 
 }

@@ -105,6 +105,13 @@ namespace MercadoPago.Client.Order
         public OrderConfigRequest Config { get; set; }
 
         /// <summary>
+        /// Payment-method discounts for a QR order creation request.
+        /// </summary>
+        /// <seealso cref="OrderDiscountsRequest"/>
+        [JsonProperty("discounts")]
+        public OrderDiscountsRequest Discounts { get; set; }
+
+        /// <summary>
         /// Shipping information for the order, including the delivery address.
         /// </summary>
         /// <seealso cref="OrderShipmentRequest"/>
@@ -123,5 +130,89 @@ namespace MercadoPago.Client.Order
         /// </summary>
         /// <seealso cref="OrderIntegrationDataRequest"/>
         public OrderIntegrationDataRequest IntegrationData { get; set; }
+
+        /// <summary>
+        /// Receivers and assigned amounts for a Split Payments 1:N order.
+        /// </summary>
+        [JsonProperty("splits")]
+        public IList<OrderSplitRequest> Splits { get; set; }
+    }
+
+    /// <summary>
+    /// Receiver allocation in a Split Payments 1:N order creation request.
+    /// </summary>
+    public class OrderSplitRequest
+    {
+        /// <summary>
+        /// Receiver identifier: the owner's user ID or a partner's consent UUID.
+        /// </summary>
+        [JsonProperty("receiver_id")]
+        public string ReceiverId { get; set; }
+
+        /// <summary>
+        /// Receiver role, such as owner or partner.
+        /// </summary>
+        [JsonProperty("receiver_type")]
+        public string ReceiverType { get; set; }
+
+        /// <summary>
+        /// Amount assigned to the receiver, as a decimal string.
+        /// </summary>
+        [JsonProperty("amount")]
+        public string Amount { get; set; }
+
+        /// <summary>
+        /// Description of this split portion.
+        /// </summary>
+        [JsonProperty("description")]
+        public string Description { get; set; }
+    }
+
+    /// <summary>
+    /// QR Code settings for a payment order creation request.
+    /// </summary>
+    public class OrderQrConfigRequest
+    {
+        /// <summary>
+        /// External identifier of the point of sale where the QR order is created.
+        /// </summary>
+        [JsonProperty("external_pos_id")]
+        public string ExternalPosId { get; set; }
+
+        /// <summary>
+        /// QR Code mode (for example, dynamic or hybrid).
+        /// </summary>
+        [JsonProperty("mode")]
+        public string Mode { get; set; }
+    }
+
+    /// <summary>
+    /// Payment-method-specific discounts for a QR order creation request.
+    /// </summary>
+    public class OrderDiscountsRequest
+    {
+        /// <summary>
+        /// Discount entries grouped by payment method type.
+        /// </summary>
+        [JsonProperty("payment_methods")]
+        public IList<OrderDiscountPaymentMethodRequest> PaymentMethods { get; set; }
+    }
+
+    /// <summary>
+    /// Adjusted order total for a particular QR payment method type.
+    /// </summary>
+    public class OrderDiscountPaymentMethodRequest
+    {
+        /// <summary>
+        /// Payment method type eligible for the discounted total.
+        /// </summary>
+        [JsonProperty("type")]
+        public string Type { get; set; }
+
+        /// <summary>
+        /// New total amount after the discount, expressed as a decimal string.
+        /// </summary>
+        [JsonProperty("new_total_amount")]
+        public string NewTotalAmount { get; set; }
     }
 }

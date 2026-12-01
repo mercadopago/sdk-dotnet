@@ -60,6 +60,16 @@ namespace MercadoPago.Client.Order
         public int? PageSize { get; set; }
 
         /// <summary>
+        /// Number of results to skip for pagination.
+        /// </summary>
+        public int? Offset { get; set; }
+
+        /// <summary>
+        /// Maximum number of results to return per page.
+        /// </summary>
+        public int? Limit { get; set; }
+
+        /// <summary>
         /// Field name used to sort the results (e.g., "date_created").
         /// </summary>
         public string SortBy { get; set; }

@@ -20,6 +20,49 @@ namespace MercadoPago.Client.Order
         /// </summary>
         /// <seealso cref="OrderPaymentRequest"/>
         public IList<OrderPaymentRequest> Payments { get; set; }
+
+        /// <summary>
+        /// Cash-out transactions requested for a QR order. Omitted when not specified.
+        /// </summary>
+        /// <seealso cref="OrderCashOutRequest"/>
+        [Newtonsoft.Json.JsonProperty("cash_outs")]
+        public IList<OrderCashOutRequest> CashOuts { get; set; }
+    }
+
+    /// <summary>
+    /// Cash-out transaction in a QR order creation request.
+    /// </summary>
+    public class OrderCashOutRequest
+    {
+        /// <summary>Cash-out amount expressed as a decimal string.</summary>
+        [Newtonsoft.Json.JsonProperty("amount")]
+        public string Amount { get; set; }
+
+        /// <summary>Additional information specific to the cash-out transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("additional_info")]
+        public OrderCashOutAdditionalInfoRequest AdditionalInfo { get; set; }
+    }
+
+    /// <summary>
+    /// Additional cash-out information supplied when creating a QR order.
+    /// </summary>
+    public class OrderCashOutAdditionalInfoRequest
+    {
+        /// <summary>Type of agency processing the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("agency_type")]
+        public string AgencyType { get; set; }
+
+        /// <summary>Bank service code associated with the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("bank_service_code")]
+        public string BankServiceCode { get; set; }
+
+        /// <summary>Identifier of the cashier performing the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("external_cashier_id")]
+        public long? ExternalCashierId { get; set; }
+
+        /// <summary>Whether the cash-out amount is fixed by the seller.</summary>
+        [Newtonsoft.Json.JsonProperty("fixed_amount")]
+        public bool? FixedAmount { get; set; }
     }
 
 }

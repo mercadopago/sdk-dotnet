@@ -111,6 +111,48 @@
         }
 
         /// <summary>
+        /// Simulates a final status for a Point order created with test credentials.
+        /// </summary>
+        /// <param name="id">The order ID.</param>
+        /// <param name="request">The status and optional payment details to simulate.</param>
+        /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
+        /// <param name="cancellationToken">Cancellation token.</param>
+        /// <returns>A task that completes when the event is accepted.</returns>
+        public Task CreateEventAsync(
+            string id,
+            OrderEventRequest request,
+            RequestOptions requestOptions = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (request == null)
+            {
+                throw new System.ArgumentNullException(nameof(request));
+            }
+
+            return SendWithoutResponseBodyAsync(
+                $"/v1/orders/{EncodePathParam(id)}/events",
+                HttpMethod.POST,
+                request,
+                requestOptions,
+                cancellationToken);
+        }
+
+        /// <summary>
+        /// Simulates a final status for a Point order synchronously.
+        /// </summary>
+        /// <param name="id">The order ID.</param>
+        /// <param name="request">The status and optional payment details to simulate.</param>
+        /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
+        public void CreateEvent(
+            string id,
+            OrderEventRequest request,
+            RequestOptions requestOptions = null)
+        {
+            CreateEventAsync(id, request, requestOptions)
+                .ConfigureAwait(false).GetAwaiter().GetResult();
+        }
+
+        /// <summary>
         /// Retrieves an existing order by its ID as an asynchronous operation.
         /// </summary>
         /// <param name="id">The order ID.</param>
@@ -492,5 +534,31 @@
             return searchClient.Search(request, requestOptions);
         }
 
+    }
+
+    /// <summary>
+    /// Request to simulate the final status of a Point order created with test credentials.
+    /// </summary>
+    public class OrderEventRequest
+    {
+        /// <summary>Final status to simulate.</summary>
+        [Newtonsoft.Json.JsonProperty("status")]
+        public string Status { get; set; }
+
+        /// <summary>Status detail for a processed or failed payment.</summary>
+        [Newtonsoft.Json.JsonProperty("status_detail")]
+        public string StatusDetail { get; set; }
+
+        /// <summary>Card brand or payment method for a processed or failed payment.</summary>
+        [Newtonsoft.Json.JsonProperty("payment_method_id")]
+        public string PaymentMethodId { get; set; }
+
+        /// <summary>Payment method type to simulate.</summary>
+        [Newtonsoft.Json.JsonProperty("payment_method_type")]
+        public string PaymentMethodType { get; set; }
+
+        /// <summary>Number of installments when the method is a credit card.</summary>
+        [Newtonsoft.Json.JsonProperty("installments")]
+        public int? Installments { get; set; }
     }
 }

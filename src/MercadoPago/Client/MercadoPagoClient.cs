@@ -249,6 +249,29 @@
                 .ConfigureAwait(false).GetAwaiter().GetResult();
         }
 
+        /// <summary>
+        /// Sends a request whose successful response has no body.
+        /// </summary>
+        protected Task SendWithoutResponseBodyAsync(
+            string path,
+            HttpMethod httpMethod,
+            object request,
+            RequestOptions requestOptions = null,
+            CancellationToken cancellationToken = default)
+        {
+            return SendAsync<NoContentResource>(
+                path,
+                httpMethod,
+                request,
+                requestOptions,
+                cancellationToken);
+        }
+
+        private sealed class NoContentResource : IResource
+        {
+            public MercadoPagoResponse ApiResponse { get; set; }
+        }
+
         private async Task<TResponse> SendAsync<TResponse>(
             string path,
             HttpMethod httpMethod,
@@ -406,6 +429,11 @@
             if (response.StatusCode > 299)
             {
                 throw BuildApiErrorException(response);
+            }
+
+            if (typeof(TResponse) == typeof(NoContentResource))
+            {
+                return new TResponse { ApiResponse = response };
             }
 
             TResponse resource;

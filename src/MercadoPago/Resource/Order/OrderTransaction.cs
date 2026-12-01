@@ -17,6 +17,13 @@ namespace MercadoPago.Resource.Order
         public IList<OrderPayment> Payments { get; set; }
 
         /// <summary>
+        /// Cash-out transactions returned for a QR order, independently of payment transactions.
+        /// </summary>
+        /// <seealso cref="OrderCashOut"/>
+        [Newtonsoft.Json.JsonProperty("cash_outs")]
+        public IList<OrderCashOut> CashOuts { get; set; }
+
+        /// <summary>
         /// List of <see cref="OrderRefundItem"/> records representing partial or full refunds issued for this order.
         /// </summary>
         public IList<OrderRefundItem> Refunds { get; set; }
@@ -31,5 +38,41 @@ namespace MercadoPago.Resource.Order
         /// </summary>
         public MercadoPagoResponse ApiResponse { get; set; }
 
+    }
+
+    /// <summary>
+    /// Cash-out transaction returned for a QR order.
+    /// </summary>
+    public class OrderCashOut
+    {
+        /// <summary>Cash-out amount expressed as a decimal string.</summary>
+        [Newtonsoft.Json.JsonProperty("amount")]
+        public string Amount { get; set; }
+
+        /// <summary>Additional information returned for the cash-out transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("additional_info")]
+        public OrderCashOutAdditionalInfo AdditionalInfo { get; set; }
+    }
+
+    /// <summary>
+    /// Additional information returned for a QR cash-out transaction.
+    /// </summary>
+    public class OrderCashOutAdditionalInfo
+    {
+        /// <summary>Type of agency processing the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("agency_type")]
+        public string AgencyType { get; set; }
+
+        /// <summary>Bank service code associated with the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("bank_service_code")]
+        public string BankServiceCode { get; set; }
+
+        /// <summary>Identifier of the cashier performing the transaction.</summary>
+        [Newtonsoft.Json.JsonProperty("external_cashier_id")]
+        public long? ExternalCashierId { get; set; }
+
+        /// <summary>Whether the cash-out amount is fixed.</summary>
+        [Newtonsoft.Json.JsonProperty("fixed_amount")]
+        public bool? FixedAmount { get; set; }
     }
 }
