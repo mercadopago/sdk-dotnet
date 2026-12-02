@@ -39,11 +39,12 @@ namespace MercadoPago.Client.Order
         public string Currency { get; set; }
 
         /// <summary>
-        /// Determines when the payment funds are captured. Defaults to "automatic_async".
+        /// Determines when online payment funds are captured. Omit to use the API default.
+        /// Leave unset for Point and QR orders, which do not accept this property.
         /// Use "manual" to authorize first and capture later via <see cref="OrderClient.Capture(string, RequestOptions)"/>.
         /// </summary>
         [JsonProperty("capture_mode")]
-        public string CaptureMode { get; set; } = "automatic_async";
+        public string CaptureMode { get; set; }
 
         /// <summary>
         /// Configures the order processing mode.
@@ -136,6 +137,9 @@ namespace MercadoPago.Client.Order
         /// </summary>
         [JsonProperty("splits")]
         public IList<OrderSplitRequest> Splits { get; set; }
+
+        /// <summary>Taxes for order types and sites that support them.</summary>
+        public IList<OrderTaxRequest> Taxes { get; set; }
     }
 
     /// <summary>
@@ -144,19 +148,19 @@ namespace MercadoPago.Client.Order
     public class OrderSplitRequest
     {
         /// <summary>
-        /// Receiver identifier: the owner's user ID or a partner's consent UUID.
+        /// Required API identifier: the owner's user ID or a partner's consent UUID.
         /// </summary>
         [JsonProperty("receiver_id")]
         public string ReceiverId { get; set; }
 
         /// <summary>
-        /// Receiver role, such as owner or partner.
+        /// Required API role: owner or partner.
         /// </summary>
         [JsonProperty("receiver_type")]
         public string ReceiverType { get; set; }
 
         /// <summary>
-        /// Amount assigned to the receiver, as a decimal string.
+        /// Required allocation as a string: money for fixed rules or an integer percentage.
         /// </summary>
         [JsonProperty("amount")]
         public string Amount { get; set; }

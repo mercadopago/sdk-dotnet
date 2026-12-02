@@ -45,75 +45,98 @@
     <None Remove="mono_crash.11a6748113.0.json" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Serialization\DummySerializableObject.json">
+    <Content Include="Serialization/DummySerializableObject.json">
+      <TargetPath>Serialization/DummySerializableObject.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Client\Mock\DummySearchResponse.json">
+    <Content Include="Client/Mock/DummySearchResponse.json">
+      <TargetPath>Client/Mock/DummySearchResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <Content Include="Client\Mock\DummyListResponse.json">
+    <Content Include="Client/Mock/DummyListResponse.json">
+      <TargetPath>Client/Mock/DummyListResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <None Update="Client\Mock\CardPaymentWith3dsResponse.json">
+    <None Update="Client/Mock/CardPaymentWith3dsResponse.json">
+      <TargetPath>Client/Mock/CardPaymentWith3dsResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\CardPaymentWith3dsRequest.json">
+    <None Update="Client/Mock/CardPaymentWith3dsRequest.json">
+      <TargetPath>Client/Mock/CardPaymentWith3dsRequest.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\AuthorizedPaymentGetResponse.json">
+    <None Update="Client/Mock/AuthorizedPaymentGetResponse.json">
+      <TargetPath>Client/Mock/AuthorizedPaymentGetResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\AuthorizedPaymentSearchResponse.json">
+    <None Update="Client/Mock/AuthorizedPaymentSearchResponse.json">
+      <TargetPath>Client/Mock/AuthorizedPaymentSearchResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointDevicesResponse.json">
+    <None Update="Client/Mock/PointDevicesResponse.json">
+      <TargetPath>Client/Mock/PointDevicesResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointDeviceOperatingModeResponse.json">
+    <None Update="Client/Mock/PointDeviceOperatingModeResponse.json">
+      <TargetPath>Client/Mock/PointDeviceOperatingModeResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointPaymentIntentListResponse.json">
+    <None Update="Client/Mock/PointPaymentIntentListResponse.json">
+      <TargetPath>Client/Mock/PointPaymentIntentListResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointPaymentIntentStatusResponse.json">
+    <None Update="Client/Mock/PointPaymentIntentStatusResponse.json">
+      <TargetPath>Client/Mock/PointPaymentIntentStatusResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PreferenceSearchResponse.json">
+    <None Update="Client/Mock/PreferenceSearchResponse.json">
+      <TargetPath>Client/Mock/PreferenceSearchResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\AdvancedPaymentUpdateResponse.json">
+    <None Update="Client/Mock/AdvancedPaymentUpdateResponse.json">
+      <TargetPath>Client/Mock/AdvancedPaymentUpdateResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\ChargebackSearchResponse.json">
+    <None Update="Client/Mock/ChargebackSearchResponse.json">
+      <TargetPath>Client/Mock/ChargebackSearchResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PreApprovalPlanGetResponse.json">
+    <None Update="Client/Mock/PreApprovalPlanGetResponse.json">
+      <TargetPath>Client/Mock/PreApprovalPlanGetResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PreApprovalPlanUpdateResponse.json">
+    <None Update="Client/Mock/PreApprovalPlanUpdateResponse.json">
+      <TargetPath>Client/Mock/PreApprovalPlanUpdateResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PreApprovalPlanSearchResponse.json">
+    <None Update="Client/Mock/PreApprovalPlanSearchResponse.json">
+      <TargetPath>Client/Mock/PreApprovalPlanSearchResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointPaymentIntentGetResponse.json">
+    <None Update="Client/Mock/PointPaymentIntentGetResponse.json">
+      <TargetPath>Client/Mock/PointPaymentIntentGetResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\PointPaymentIntentCancelResponse.json">
+    <None Update="Client/Mock/PointPaymentIntentCancelResponse.json">
+      <TargetPath>Client/Mock/PointPaymentIntentCancelResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\CustomerCardGetResponse.json">
+    <None Update="Client/Mock/CustomerCardGetResponse.json">
+      <TargetPath>Client/Mock/CustomerCardGetResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\CustomerCardCreateResponse.json">
+    <None Update="Client/Mock/CustomerCardCreateResponse.json">
+      <TargetPath>Client/Mock/CustomerCardCreateResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\CustomerCardDeleteResponse.json">
+    <None Update="Client/Mock/CustomerCardDeleteResponse.json">
+      <TargetPath>Client/Mock/CustomerCardDeleteResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="Client\Mock\CustomerCardListResponse.json">
+    <None Update="Client/Mock/CustomerCardListResponse.json">
+      <TargetPath>Client/Mock/CustomerCardListResponse.json</TargetPath>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>

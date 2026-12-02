@@ -24,6 +24,12 @@ namespace MercadoPago.Client.Order
         /// </summary>
         public int? Quantity { get; set; }
 
+        /// <summary>Unit of measurement required when including QR items, such as unit or kg.</summary>
+        public string UnitMeasure { get; set; }
+
+        /// <summary>External category identifiers associated with the item.</summary>
+        public System.Collections.Generic.IList<OrderExternalCategoryRequest> ExternalCategories { get; set; }
+
         /// <summary>
         /// External code used to identify the item in your own inventory or catalog system.
         /// </summary>

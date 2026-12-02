@@ -320,11 +320,11 @@
 
         /// <summary>
         /// Refunds an entire order or specific transactions as an asynchronous operation.
-        /// Pass a <paramref name="request"/> to target specific transactions for partial refunds,
-        /// or omit it to refund the full order.
+        /// Use transactions for ordinary partial refunds or root splits for participant refunds.
+        /// Omit the request to refund the full order; do not mix transactions and splits.
         /// </summary>
         /// <param name="id">The order ID to refund.</param>
-        /// <param name="request">Optional refund details specifying transactions and amounts for partial refunds.</param>
+        /// <param name="request">Optional transactions or split participants and monetary amounts to refund.</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>A task whose result is the updated order after the refund.</returns>
@@ -349,7 +349,7 @@
         /// or omit it to refund the full order.
         /// </summary>
         /// <param name="id">The order ID to refund.</param>
-        /// <param name="request">Optional refund details specifying transactions and amounts for partial refunds.</param>
+        /// <param name="request">Optional transactions or split participants and monetary amounts to refund.</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <returns>The updated order after the refund.</returns>
         /// <exception cref="MercadoPagoException">If an unexpected exception occurs.</exception>

@@ -2,7 +2,6 @@
 
 namespace MercadoPago.Client.Order
 {
-    using System.Collections.Generic;
     using Newtonsoft.Json;
 
     /// <summary>
@@ -24,11 +23,6 @@ namespace MercadoPago.Client.Order
         /// </summary>
         [JsonProperty("amount")]
         public string Amount { get; set; }
-
-        /// <summary>
-        /// Split participants to refund when a split refund is requested.
-        /// </summary>
-        public IList<OrderRefundSplitRequest> Splits { get; set; }
 
     }
 

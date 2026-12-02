@@ -8,6 +8,9 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class OrderShipmentAddress
     {
+        /// <summary>Country of the delivery address.</summary>
+        public string Country { get; set; }
+
         /// <summary>
         /// Name of the street or avenue for the delivery address.
         /// </summary>

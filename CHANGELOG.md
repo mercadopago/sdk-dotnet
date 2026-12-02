@@ -1,5 +1,12 @@
 # Releases
 
+## VERSION 3.8.0 - 2026-12-01
+- feat(order): add Split Payments 1:N allocations and rules, participant refunds, Point test events, QR discounts and cash-out fields.
+- feat(order): complete typed request and response fields for Point, QR, location, taxes, shipment addresses, card details and payment amounts.
+- fix(order): serialize participant refunds through root-level `splits` and support QR item units and external categories.
+- fix(order): omit `capture_mode` unless explicitly configured so Point and QR orders do not receive an unsupported default; online orders use the API default when omitted.
+- test: fix Orders contract tests and portable fixtures; include Split tests and run the full configured suite on .NET 8 and .NET 10.
+
 ## VERSION 3.7.1 - 2026-10-13
 - fix(payment): make request `FirstTimeUse` and `FirstTransaction` nullable so unset fields are omitted from COF and legacy payment payloads while explicit `false` values are preserved.
 - compatibility: the two request properties now return `bool?` instead of `bool`; consumers must recompile and handle nullable values when reading them. Set the applicable field explicitly when required by the API.

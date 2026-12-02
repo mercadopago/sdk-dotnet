@@ -8,6 +8,18 @@ namespace MercadoPago.Resource.Order
     /// <seealso cref="Order"/>
     public class OrderConfig
     {
+        /// <summary>Rules used to allocate the order among split participants.</summary>
+        public OrderSplitRules SplitRules { get; set; }
+
+        /// <summary>Point terminal and receipt configuration returned by the API.</summary>
+        public OrderPointConfig Point { get; set; }
+
+        /// <summary>QR point of sale and mode returned by the API.</summary>
+        public OrderQrConfig Qr { get; set; }
+
+        /// <summary>Geographic configuration returned by the API.</summary>
+        public OrderLocation Location { get; set; }
+
         /// <summary>
         /// Text shown on the payer's credit card statement.
         /// </summary>

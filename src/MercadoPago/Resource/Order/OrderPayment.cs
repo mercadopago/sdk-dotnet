@@ -10,6 +10,21 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class OrderPayment
     {
+        /// <summary>Amount confirmed for the payment.</summary>
+        public string ConfirmedAmount { get; set; }
+
+        /// <summary>Authorization code returned by the payment processor.</summary>
+        public string AuthorizationCode { get; set; }
+
+        /// <summary>Tip included in the payment.</summary>
+        public string TipAmount { get; set; }
+
+        /// <summary>Total tax amount included in the payment.</summary>
+        public string TaxesAmount { get; set; }
+
+        /// <summary>Card information returned for the payment.</summary>
+        public OrderCard Card { get; set; }
+
         /// <summary>
         /// Unique identifier assigned to this payment by MercadoPago.
         /// </summary>

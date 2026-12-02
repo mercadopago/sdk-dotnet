@@ -11,6 +11,15 @@ namespace MercadoPago.Client.Order
     /// <seealso cref="OrderOnlineConfigRequest"/>
     public class OrderConfigRequest
     {
+        /// <summary>Allocation rules for a Split Payments 1:N order.</summary>
+        public OrderSplitRulesRequest SplitRules { get; set; }
+
+        /// <summary>Point terminal and receipt configuration.</summary>
+        public OrderPointConfigRequest Point { get; set; }
+
+        /// <summary>Geographic configuration for the order.</summary>
+        public OrderLocationRequest Location { get; set; }
+
         /// <summary>
         /// Text shown on the payer's credit card statement.
         /// </summary>

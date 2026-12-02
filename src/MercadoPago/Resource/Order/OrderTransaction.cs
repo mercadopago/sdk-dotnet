@@ -45,6 +45,18 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class OrderCashOut
     {
+        /// <summary>Cash-out transaction identifier.</summary>
+        public string Id { get; set; }
+
+        /// <summary>External reference for the cash-out transaction.</summary>
+        public string ReferenceId { get; set; }
+
+        /// <summary>Current cash-out status.</summary>
+        public string Status { get; set; }
+
+        /// <summary>Details of the cash-out status.</summary>
+        public string StatusDetail { get; set; }
+
         /// <summary>Cash-out amount expressed as a decimal string.</summary>
         [Newtonsoft.Json.JsonProperty("amount")]
         public string Amount { get; set; }

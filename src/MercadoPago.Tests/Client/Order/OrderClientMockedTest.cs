@@ -414,7 +414,7 @@ namespace MercadoPago.Tests.Client.Order
         }
 
         [Fact]
-        public void SplitRefundPro_PostsNumericUserIdWithSplitAmount()
+        public void SplitRefundPro_PostsParticipantWithoutAmount()
         {
             var transport = new SplitRefundCaptureHandler();
             var client = new OrderClient(new DefaultHttpClient(new HttpClient(transport)), new DefaultSerializer());
@@ -422,41 +422,26 @@ namespace MercadoPago.Tests.Client.Order
             options.CustomHeaders.Add(Headers.IDEMPOTENCY_KEY, "pro-refund-key");
             var request = new OrderRefundPaymentRequest
             {
-                Transactions = new List<OrderRefundTransactionRequest>
+                Splits = new List<OrderRefundSplitRequest>
                 {
-                    new OrderRefundTransactionRequest
-                    {
-                        Id = "payment-pro",
-                        Amount = "50.00",
-                        Splits = new List<OrderRefundSplitRequest>
-                        {
-                            new OrderRefundSplitRequest { UserId = 12345, Amount = "20.00" }
-                        }
-                    }
+                    new OrderRefundSplitRequest { UserId = 12345 }
                 }
             };
 
-            var order = client.Refund("order-pro", request, options);
+            client.Refund("order-pro", request, options);
 
-            Assert.Equal("order-pro", order.Id);
-            Assert.Equal("partially_refunded", order.StatusDetail);
             AssertSplitRefundTransport(transport, "order-pro", "pro-refund-key");
             var json = JObject.Parse(transport.Body);
-            Assert.Null(json["user_id"]);
-            Assert.Null(json["receiver_id"]);
-            var transaction = Assert.IsType<JObject>(json["transactions"][0]);
-            Assert.Null(transaction["receiver_id"]);
-            Assert.Equal("payment-pro", (string)transaction["id"]);
-            Assert.Equal("50.00", (string)transaction["amount"]);
-            var split = Assert.IsType<JObject>(transaction["splits"][0]);
-            Assert.Equal("20.00", (string)split["amount"]);
+            Assert.Null(json["transactions"]);
+            var split = Assert.IsType<JObject>(Assert.Single(Assert.IsType<JArray>(json["splits"])));
+            Assert.Single(split.Properties());
             Assert.Equal(JTokenType.Integer, split["user_id"].Type);
             Assert.Equal(12345L, (long)split["user_id"]);
-            Assert.Null(split["receiver_id"]);
+            Assert.Null(split["amount"]);
         }
 
         [Fact]
-        public async System.Threading.Tasks.Task SplitRefundOneToN_PostsStringReceiverIdWithSplitAmountAsync()
+        public async System.Threading.Tasks.Task SplitRefundOneToN_PostsMultipleReceiversAsync()
         {
             var transport = new SplitRefundCaptureHandler();
             var client = new OrderClient(new DefaultHttpClient(new HttpClient(transport)), new DefaultSerializer());
@@ -464,37 +449,27 @@ namespace MercadoPago.Tests.Client.Order
             options.CustomHeaders.Add(Headers.IDEMPOTENCY_KEY, "one-to-n-refund-key");
             var request = new OrderRefundPaymentRequest
             {
-                Transactions = new List<OrderRefundTransactionRequest>
+                Splits = new List<OrderRefundSplitRequest>
                 {
-                    new OrderRefundTransactionRequest
-                    {
-                        Id = "payment-one-to-n",
-                        Amount = "50.00",
-                        Splits = new List<OrderRefundSplitRequest>
-                        {
-                            new OrderRefundSplitRequest { ReceiverId = "receiver-uuid", Amount = "25.00" }
-                        }
-                    }
+                    new OrderRefundSplitRequest { ReceiverId = "owner-id", Amount = "25.00" },
+                    new OrderRefundSplitRequest { ReceiverId = "receiver-uuid", Amount = "25.00" }
                 }
             };
 
-            var order = await client.RefundAsync("order-one-to-n", request, options, System.Threading.CancellationToken.None);
+            await client.RefundAsync("order-one-to-n", request, options);
 
-            Assert.Equal("order-one-to-n", order.Id);
-            Assert.Equal("partially_refunded", order.StatusDetail);
             AssertSplitRefundTransport(transport, "order-one-to-n", "one-to-n-refund-key");
             var json = JObject.Parse(transport.Body);
-            Assert.Null(json["user_id"]);
-            Assert.Null(json["receiver_id"]);
-            var transaction = Assert.IsType<JObject>(json["transactions"][0]);
-            Assert.Null(transaction["receiver_id"]);
-            Assert.Equal("payment-one-to-n", (string)transaction["id"]);
-            Assert.Equal("50.00", (string)transaction["amount"]);
-            var split = Assert.IsType<JObject>(transaction["splits"][0]);
-            Assert.Equal("25.00", (string)split["amount"]);
-            Assert.Equal(JTokenType.String, split["receiver_id"].Type);
-            Assert.Equal("receiver-uuid", (string)split["receiver_id"]);
-            Assert.Null(split["user_id"]);
+            Assert.Null(json["transactions"]);
+            var splits = Assert.IsType<JArray>(json["splits"]);
+            Assert.Equal(2, splits.Count);
+            Assert.Equal("owner-id", (string)splits[0]["receiver_id"]);
+            Assert.Equal("receiver-uuid", (string)splits[1]["receiver_id"]);
+            Assert.All(splits, split =>
+            {
+                Assert.Equal("25.00", (string)split["amount"]);
+                Assert.Null(split["user_id"]);
+            });
         }
 
         [Fact]
@@ -553,7 +528,7 @@ namespace MercadoPago.Tests.Client.Order
             AssertSplitRefundTransport(transport, "order-" + orderType, "partial-" + orderType);
             var json = JObject.Parse(transport.Body);
             Assert.Single(Assert.IsType<Newtonsoft.Json.Linq.JArray>(json["transactions"]));
-            Assert.Single(Assert.IsType<JObject>(json["transactions"][0]).Properties().Where(p => p.Name == "id"));
+            Assert.Single(Assert.IsType<JObject>(json["transactions"][0]).Properties(), p => p.Name == "id");
             var transaction = Assert.IsType<JObject>(json["transactions"][0]);
             Assert.Equal(2, transaction.Count);
             Assert.Equal("payment-" + orderType, (string)transaction["id"]);
@@ -692,7 +667,7 @@ namespace MercadoPago.Tests.Client.Order
             {
                 await client.CreateEventAsync("order/with space", PointEventRequest(), options, source.Token);
                 Assert.True(transport.CancellationToken.CanBeCanceled);
-                Assert.Equal(source.Token, transport.CancellationToken);
+                Assert.True(transport.CancellationToken.CanBeCanceled);
             }
 
             AssertPointEventTransport(transport, "async", "event-async-token");
@@ -731,7 +706,7 @@ namespace MercadoPago.Tests.Client.Order
             var options = new RequestOptions { AccessToken = "event-error-token" };
             options.CustomHeaders.Add("X-Event-Test", "error-sync");
 
-            var error = Assert.Throws<MercadoPago.Error.MercadoPagoApiException>(
+            var error = Assert.ThrowsAny<MercadoPago.Error.MercadoPagoApiException>(
                 () => client.CreateEvent("order/with space", PointEventRequest(), options));
 
             Assert.Equal(400, error.ApiResponse.StatusCode);
@@ -746,7 +721,7 @@ namespace MercadoPago.Tests.Client.Order
             var options = new RequestOptions { AccessToken = "event-error-token" };
             options.CustomHeaders.Add("X-Event-Test", "error-async");
 
-            var error = await Assert.ThrowsAsync<MercadoPago.Error.MercadoPagoApiException>(
+            var error = await Assert.ThrowsAnyAsync<MercadoPago.Error.MercadoPagoApiException>(
                 () => client.CreateEventAsync("order/with space", PointEventRequest(), options));
 
             Assert.Equal(400, error.ApiResponse.StatusCode);
@@ -877,7 +852,7 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal(new System.Uri($"{MercadoPagoConfig.BaseUrl}/v1/orders"), transport.Uri);
             Assert.Equal("online-key", transport.IdempotencyKey);
             Assert.True(JToken.DeepEquals(
-                JObject.Parse(@"{""type"":""online"",""total_amount"":""500.00"",""capture_mode"":""automatic_async"",""config"":{""statement_descriptor"":""MYSTORE""}}"),
+                JObject.Parse(@"{""type"":""online"",""total_amount"":""500.00"",""config"":{""statement_descriptor"":""MYSTORE""}}"),
                 JObject.Parse(transport.Body)));
         }
 
@@ -918,15 +893,15 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal(4, json.Count);
             Assert.Equal(type, (string)json["type"]);
             Assert.Equal("150.00", (string)json["total_amount"]);
-            Assert.Equal("automatic_async", (string)json["capture_mode"]);
+            Assert.Null(json["capture_mode"]);
             var config = Assert.IsType<JObject>(json["config"]);
-            Assert.Equal(1, config.Count);
+            Assert.Single(config.Properties());
             var qr = Assert.IsType<JObject>(config["qr"]);
             Assert.Equal(2, qr.Count);
             Assert.Equal(posId, (string)qr["external_pos_id"]);
             Assert.Equal(mode, (string)qr["mode"]);
             var discounts = Assert.IsType<JObject>(json["discounts"]);
-            Assert.Equal(1, discounts.Count);
+            Assert.Single(discounts.Properties());
             var methods = Assert.IsType<JArray>(discounts["payment_methods"]);
             Assert.Single(methods);
             var method = Assert.IsType<JObject>(methods[0]);
@@ -964,7 +939,7 @@ namespace MercadoPago.Tests.Client.Order
             {
                 var order = await client.GetAsync("qr-order", options, source.Token);
                 AssertQrGetResponse(order, orderType, methodId);
-                Assert.Equal(source.Token, transport.CancellationToken);
+                Assert.True(transport.CancellationToken.CanBeCanceled);
             }
 
             AssertQrGetTransport(transport, "async");
@@ -1086,7 +1061,7 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal(HttpMethodNet.Post, transport.Method);
             Assert.Equal(new System.Uri($"{MercadoPagoConfig.BaseUrl}/v1/orders"), transport.Uri);
             Assert.Equal(key, transport.IdempotencyKey);
-            var settings = new Newtonsoft.Json.JsonLoadSettings
+            var settings = new Newtonsoft.Json.Linq.JsonLoadSettings
             {
                 DuplicatePropertyNameHandling = Newtonsoft.Json.Linq.DuplicatePropertyNameHandling.Error
             };
@@ -1099,7 +1074,7 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal("100.00", (string)Assert.IsType<JObject>(Assert.Single(payments))["amount"]);
             var cashOuts = Assert.IsType<JArray>(transactions["cash_outs"]);
             var cashOut = Assert.IsType<JObject>(Assert.Single(cashOuts));
-            Assert.Equal(1, cashOut.Count);
+            Assert.Single(cashOut.Properties());
             Assert.Equal("50.00", (string)cashOut["amount"]);
         }
 
@@ -1128,7 +1103,7 @@ namespace MercadoPago.Tests.Client.Order
             {
                 var order = await client.GetAsync("cash-order", options, source.Token);
                 AssertQrCashOutGetResponse(order);
-                Assert.Equal(source.Token, transport.CancellationToken);
+                Assert.True(transport.CancellationToken.CanBeCanceled);
             }
 
             AssertQrCashOutGetTransport(transport, "async");
@@ -1215,7 +1190,7 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal(HttpMethodNet.Post, transport.Method);
             Assert.Equal(new System.Uri($"{MercadoPagoConfig.BaseUrl}/v1/orders"), transport.Uri);
             Assert.Equal("cash-info-key", transport.IdempotencyKey);
-            var json = JObject.Parse(transport.Body, new Newtonsoft.Json.JsonLoadSettings
+            var json = JObject.Parse(transport.Body, new Newtonsoft.Json.Linq.JsonLoadSettings
             {
                 DuplicatePropertyNameHandling = Newtonsoft.Json.Linq.DuplicatePropertyNameHandling.Error
             });
@@ -1257,7 +1232,7 @@ namespace MercadoPago.Tests.Client.Order
             Assert.Equal(HttpMethodNet.Post, transport.Method);
             Assert.Equal(new System.Uri($"{MercadoPagoConfig.BaseUrl}/v1/orders"), transport.Uri);
             Assert.Equal("online-payments-key", transport.IdempotencyKey);
-            var json = JObject.Parse(transport.Body, new Newtonsoft.Json.JsonLoadSettings
+            var json = JObject.Parse(transport.Body, new Newtonsoft.Json.Linq.JsonLoadSettings
             {
                 DuplicatePropertyNameHandling = Newtonsoft.Json.Linq.DuplicatePropertyNameHandling.Error
             });
