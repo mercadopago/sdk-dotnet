@@ -10,6 +10,9 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class OrderItems
     {
+        /// <summary>External code identifying this order item.</summary>
+        public string ExternalCode { get; set; }
+
         /// <summary>
         /// Display name of the item shown to the payer during checkout.
         /// </summary>

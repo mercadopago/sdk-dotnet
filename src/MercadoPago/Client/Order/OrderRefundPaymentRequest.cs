@@ -6,7 +6,8 @@ namespace MercadoPago.Client.Order
 
     /// <summary>
     /// Request payload for refunding an order via <c>POST /v1/orders/{id}/refund</c>.
-    /// Specifies which transactions to refund and, optionally, the partial amounts.
+    /// Use transactions for ordinary refunds or root splits for participant refunds;
+    /// do not combine both collections in one request.
     /// When sent without a body, a full refund of the entire order is performed.
     /// </summary>
     /// <seealso cref="OrderRefundClient.Refund(string, OrderRefundPaymentRequest, RequestOptions)"/>
@@ -20,6 +21,36 @@ namespace MercadoPago.Client.Order
         /// <seealso cref="OrderRefundTransactionRequest"/>
         public IList<OrderRefundTransactionRequest> Transactions { get; set; }
 
+        /// <summary>
+        /// Participants to refund. Split 1:N uses receiver_id; Checkout Pro uses numeric
+        /// user_id. Amount is monetary, even for orders allocated by percentage.
+        /// Omit amount to refund the participant's remaining balance.
+        /// </summary>
+        public IList<OrderRefundSplitRequest> Splits { get; set; }
+    }
+
+    /// <summary>
+    /// A transaction and amount for a partial order refund.
+    /// </summary>
+    public class OrderPartialRefundTransactionRequest : OrderRefundTransactionRequest
+    {
+        /// <summary>
+        /// Identifier of the payment transaction to refund.
+        /// </summary>
+        public new string Id
+        {
+            get => base.Id;
+            set => base.Id = value;
+        }
+
+        /// <summary>
+        /// Amount to refund, expressed as a decimal string.
+        /// </summary>
+        public new string Amount
+        {
+            get => base.Amount;
+            set => base.Amount = value;
+        }
     }
 
 }

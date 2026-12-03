@@ -11,6 +11,9 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class Order : IResource
     {
+        /// <summary>Participants and allocations returned for a Split Payments 1:N order.</summary>
+        public IList<OrderSplit> Splits { get; set; }
+
         /// <summary>
         /// Unique identifier assigned by MercadoPago when the order is created.
         /// </summary>

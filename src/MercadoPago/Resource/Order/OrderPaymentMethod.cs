@@ -8,9 +8,15 @@ namespace MercadoPago.Resource.Order
     /// </summary>
     public class OrderPaymentMethod
     {
+        /// <summary>Amount charged for each installment.</summary>
+        public string InstallmentAmount { get; set; }
+
         /// <summary>
         /// Payment method identifier (e.g., "visa", "master", "pix", "bolbradesco", "account_money").
         /// </summary>
+        /// <remarks>
+        /// Also returned as transactions.payments[].payment_method.id when retrieving QR and QR cash-out orders.
+        /// </remarks>
         public string Id { get; set; }
 
         /// <summary>

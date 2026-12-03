@@ -9,7 +9,7 @@
 
     /// <summary>
     /// Client responsible for refunding payment orders via the MercadoPago Orders API.
-    /// Supports full-order refunds and partial (per-transaction) refunds through
+    /// Supports full-order, per-transaction and per-participant refunds through
     /// <c>POST /v1/orders/{EncodePathParam(id)}/refund</c>.
     /// </summary>
     /// <seealso cref="OrderClient"/>
@@ -61,10 +61,11 @@
 
         /// <summary>
         /// Refunds an order as an asynchronous operation. Pass a <paramref name="request"/>
-        /// to perform a partial refund on specific transactions, or omit it for a full refund.
+        /// with transactions for ordinary partial refunds or root splits for participant refunds.
+        /// Omit it for a full refund. Do not mix transactions and splits.
         /// </summary>
         /// <param name="id">The order ID to refund.</param>
-        /// <param name="request">Optional refund details specifying transactions and amounts for partial refunds.</param>
+        /// <param name="request">Optional transactions or split participants and monetary amounts to refund.</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <param name="cancellationToken">Cancellation token.</param>
         /// <returns>A task whose result is the updated order after the refund.</returns>
@@ -88,7 +89,7 @@
         /// partial refund on specific transactions, or omit it for a full refund.
         /// </summary>
         /// <param name="id">The order ID to refund.</param>
-        /// <param name="request">Optional refund details specifying transactions and amounts for partial refunds.</param>
+        /// <param name="request">Optional transactions or split participants and monetary amounts to refund.</param>
         /// <param name="requestOptions"><see cref="RequestOptions"/>.</param>
         /// <returns>The updated order after the refund.</returns>
         /// <exception cref="MercadoPagoException">If an unexpected exception occurs.</exception>

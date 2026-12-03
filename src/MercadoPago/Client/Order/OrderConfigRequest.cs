@@ -11,6 +11,15 @@ namespace MercadoPago.Client.Order
     /// <seealso cref="OrderOnlineConfigRequest"/>
     public class OrderConfigRequest
     {
+        /// <summary>Allocation rules for a Split Payments 1:N order.</summary>
+        public OrderSplitRulesRequest SplitRules { get; set; }
+
+        /// <summary>Point terminal and receipt configuration.</summary>
+        public OrderPointConfigRequest Point { get; set; }
+
+        /// <summary>Geographic configuration for the order.</summary>
+        public OrderLocationRequest Location { get; set; }
+
         /// <summary>
         /// Text shown on the payer's credit card statement.
         /// </summary>
@@ -32,5 +41,12 @@ namespace MercadoPago.Client.Order
         /// differential pricing, and 3-D Secure settings.
         /// </summary>
         public OrderOnlineConfigRequest Online { get; set; }
+
+        /// <summary>
+        /// QR Code configuration for the order, including the POS identifier and QR mode.
+        /// </summary>
+        /// <seealso cref="OrderQrConfigRequest"/>
+        [Newtonsoft.Json.JsonProperty("qr")]
+        public OrderQrConfigRequest Qr { get; set; }
     }
 }

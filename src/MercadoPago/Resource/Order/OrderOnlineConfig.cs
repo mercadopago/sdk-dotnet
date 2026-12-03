@@ -10,6 +10,9 @@ namespace MercadoPago.Resource.Order
     /// <seealso cref="OrderConfig"/>
     public class OrderOnlineConfig
     {
+        /// <summary>3-D Secure configuration returned for the order.</summary>
+        public OrderTransactionSecurity TransactionSecurity { get; set; }
+
         /// <summary>
         /// URL the payer is redirected to after completing or abandoning the online checkout flow.
         /// </summary>

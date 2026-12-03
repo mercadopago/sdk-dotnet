@@ -50,7 +50,7 @@ namespace MercadoPago.Client.Order
         public string PaymentMethodType { get; set; }
 
         /// <summary>
-        /// Zero-based page number for paginated results.
+        /// One-based page number for paginated results.
         /// </summary>
         public int? Page { get; set; }
 
@@ -58,6 +58,18 @@ namespace MercadoPago.Client.Order
         /// Number of results per page.
         /// </summary>
         public int? PageSize { get; set; }
+
+        /// <summary>
+        /// Optional offset query value. The current Orders API uses Page and PageSize
+        /// for request pagination; offset is returned in response paging metadata.
+        /// </summary>
+        public int? Offset { get; set; }
+
+        /// <summary>
+        /// Optional limit query value. Use PageSize to control the number of results
+        /// with the current Orders API; limit is returned in response paging metadata.
+        /// </summary>
+        public int? Limit { get; set; }
 
         /// <summary>
         /// Field name used to sort the results (e.g., "date_created").

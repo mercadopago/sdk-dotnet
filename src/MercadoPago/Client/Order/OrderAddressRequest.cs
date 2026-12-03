@@ -9,6 +9,9 @@ namespace MercadoPago.Client.Order
     /// <seealso cref="OrderShipmentRequest"/>
     public class OrderAddressRequest
     {
+        /// <summary>Country of the address.</summary>
+        public string Country { get; set; }
+
         /// <summary>
         /// Street name of the address (e.g., "Av. Corrientes").
         /// </summary>
