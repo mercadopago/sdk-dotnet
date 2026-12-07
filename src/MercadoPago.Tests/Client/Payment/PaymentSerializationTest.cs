@@ -149,6 +149,50 @@ namespace MercadoPago.Tests.Client.Payment
         }
 
         [Fact]
+        public void Deserialize_ExpandedGatewayReferenceFlatNetworkIdentifiers_Success()
+        {
+            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
+                "{\"id\":1,\"status\":\"approved\",\"point_of_interaction\":null,\"expanded\":{\"gateway\":{\"reference\":{\"network_transaction_id\":\"MDSNGCVWM0917\",\"network_transaction_link_id\":\"Io20sTh_QtWjHMkJ047gmw\"}}}}");
+
+            Assert.Null(payment.PointOfInteraction);
+            Assert.NotNull(payment.Expanded?.Gateway?.Reference);
+            Assert.Equal("MDSNGCVWM0917", payment.Expanded.Gateway.Reference.NetworkTransactionId);
+            Assert.Equal("Io20sTh_QtWjHMkJ047gmw", payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
+        }
+
+        [Fact]
+        public void Deserialize_ExpandedGatewayReferenceWithoutLinkId_Success()
+        {
+            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
+                "{\"expanded\":{\"gateway\":{\"reference\":{\"network_transaction_id\":\"VISA123\"}}}}");
+
+            Assert.NotNull(payment.Expanded?.Gateway?.Reference);
+            Assert.Equal("VISA123", payment.Expanded.Gateway.Reference.NetworkTransactionId);
+            Assert.Null(payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
+        }
+
+        [Fact]
+        public void Serialize_ForwardDataNetworkTransactionDataWithoutLinkId_OmitsLinkId()
+        {
+            var request = new PaymentCreateRequest
+            {
+                ForwardData = new PaymentForwardDataRequest
+                {
+                    NetworkTransactionData = new MercadoPago.Client.Common.NetworkTransactionData
+                    {
+                        NetworkTransactionId = "FWD123",
+                    },
+                },
+            };
+
+            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
+            var networkTransactionData = document.RootElement.GetProperty("forward_data").GetProperty("network_transaction_data");
+
+            Assert.Equal("FWD123", networkTransactionData.GetProperty("network_transaction_id").GetString());
+            Assert.False(networkTransactionData.TryGetProperty("network_transaction_link_id", out _));
+        }
+
+        [Fact]
         public void Serialize_CustomerCardIssuerAndPaymentMethod_Success()
         {
             var json = serializer.SerializeToJson(new CustomerCardCreateRequest

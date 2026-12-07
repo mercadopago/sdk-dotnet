@@ -62,8 +62,16 @@
         public const string TRACKING_ID = "X-Tracking-Id";
 
         /// <summary>
-        /// Header used to request expanded response nodes.
+        /// The <c>X-Expand-Response-Nodes</c> header, used to request expanded response nodes.
+        /// Send <c>gateway.reference</c> on credential-on-file payments to receive the
+        /// card-network identifiers in <c>Payment.Expanded.Gateway.Reference</c>.
         /// </summary>
+        public const string EXPAND_RESPONSE_NODES = "X-Expand-Response-Nodes";
+
+        /// <summary>
+        /// Legacy misspelling of <see cref="EXPAND_RESPONSE_NODES"/>. The API still accepts it.
+        /// </summary>
+        [System.Obsolete("Use Headers.EXPAND_RESPONSE_NODES (X-Expand-Response-Nodes) instead.")]
         public const string EXPAND_RESPONDE_NODES = "X-Expand-Responde-Nodes";
     }
 }
