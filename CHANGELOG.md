@@ -1,5 +1,11 @@
 # Releases
 
+## VERSION 3.9.0 - 2026-12-07
+- fix(payment): map `network_transaction_link_id` in `expanded.gateway.reference` through `NetworkTransactionData.NetworkTransactionLinkId`, so the Mastercard Transaction Link ID can be resent as `network_data.transaction_link_id` in the next credential-on-file charge. The property stays `null` and is not serialized in `forward_data`.
+- docs(payment): document that `NetworkTransactionData.NetworkData` is not returned inside `expanded.gateway.reference`, where the identifiers come flat.
+- feat(http): add `Headers.EXPAND_RESPONSE_NODES` (`X-Expand-Response-Nodes`); `Headers.EXPAND_RESPONDE_NODES` keeps its value and is marked obsolete. The API accepts both spellings.
+- docs: add credential-on-file payment examples (CIT, recurring MIT, unscheduled MIT).
+
 ## VERSION 3.8.0 - 2026-12-01
 - feat(order): add Split Payments 1:N allocations and rules, participant refunds, Point test events, QR discounts and cash-out fields.
 - feat(order): complete typed request and response fields for Point, QR, location, taxes, shipment addresses, card details and payment amounts.

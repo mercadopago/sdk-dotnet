@@ -22,6 +22,7 @@ For a production implementation, carry the same idempotency key across retries, 
 | Goal | API | Examples |
 |---|---|---|
 | Create a hosted checkout | Preferences API | [`Preference/`](Preference/) |
+| Charge a stored card (credential on file: CIT, recurring MIT, unscheduled MIT) | Payments API | [`Payment/`](Payment/) |
 | Create a subscription plan | Preapproval Plan API | [`PreApprovalPlan/`](PreApprovalPlan/) |
 | Create a Point payment intent | Point API | [`Point/`](Point/) |
 | Search chargebacks | Chargebacks API | [`Chargeback/`](Chargeback/) |
