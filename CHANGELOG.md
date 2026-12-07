@@ -1,10 +1,12 @@
 # Releases
 
 ## VERSION 3.9.0 - 2026-12-07
-- fix(payment): map `network_transaction_link_id` in `expanded.gateway.reference` through `NetworkTransactionData.NetworkTransactionLinkId`, so the Mastercard Transaction Link ID can be resent as `network_data.transaction_link_id` in the next credential-on-file charge. The property stays `null` and is not serialized in `forward_data`.
+- feat(payment): map `network_transaction_link_id` in `expanded.gateway.reference` through `NetworkTransactionData.NetworkTransactionLinkId`, so the Mastercard Transaction Link ID can be resent as `network_data.transaction_link_id` in the next credential-on-file charge. The property is `null` unless set and is omitted from requests when `null`.
 - docs(payment): document that `NetworkTransactionData.NetworkData` is not returned inside `expanded.gateway.reference`, where the identifiers come flat.
 - feat(http): add `Headers.EXPAND_RESPONSE_NODES` (`X-Expand-Response-Nodes`); `Headers.EXPAND_RESPONDE_NODES` keeps its value and is marked obsolete. The API accepts both spellings.
 - docs: add credential-on-file payment examples (CIT, recurring MIT, unscheduled MIT).
+- compatibility: `NetworkTransactionData` is shared with `forward_data`. Code that copies `Payment.Expanded.Gateway.Reference` into `PaymentForwardDataRequest.NetworkTransactionData` now also sends `network_transaction_link_id` when it is present.
+- compatibility: references to `Headers.EXPAND_RESPONDE_NODES` now raise warning CS0618; builds with `TreatWarningsAsErrors` fail until they switch to `Headers.EXPAND_RESPONSE_NODES`. Compiled binaries are unaffected because the value is a constant.
 
 ## VERSION 3.8.0 - 2026-12-01
 - feat(order): add Split Payments 1:N allocations and rules, participant refunds, Point test events, QR discounts and cash-out fields.

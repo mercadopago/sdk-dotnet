@@ -138,6 +138,8 @@ namespace MercadoPago.Tests.Client.Payment
             Assert.Equal("550e8400-e29b-41d4-a716-446655440000", payment.PointOfInteraction.TransactionData.NetworkData.TransactionLinkId);
         }
 
+        // Legacy shape: the API does not return network_data inside expanded.gateway.reference.
+        // Kept to guarantee NetworkTransactionData.NetworkData still deserializes for 3.8.0 users.
         [Fact]
         public void Deserialize_ExpandedGatewayReferenceNetworkData_Success()
         {
