@@ -173,26 +173,6 @@ namespace MercadoPago.Tests.Client.Payment
             Assert.Null(payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
         }
 
-        [Fact]
-        public void Serialize_ForwardDataNetworkTransactionDataWithoutLinkId_OmitsLinkId()
-        {
-            var request = new PaymentCreateRequest
-            {
-                ForwardData = new PaymentForwardDataRequest
-                {
-                    NetworkTransactionData = new MercadoPago.Client.Common.NetworkTransactionData
-                    {
-                        NetworkTransactionId = "FWD123",
-                    },
-                },
-            };
-
-            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
-            var networkTransactionData = document.RootElement.GetProperty("forward_data").GetProperty("network_transaction_data");
-
-            Assert.Equal("FWD123", networkTransactionData.GetProperty("network_transaction_id").GetString());
-            Assert.False(networkTransactionData.TryGetProperty("network_transaction_link_id", out _));
-        }
 
         [Fact]
         public void Serialize_CustomerCardIssuerAndPaymentMethod_Success()

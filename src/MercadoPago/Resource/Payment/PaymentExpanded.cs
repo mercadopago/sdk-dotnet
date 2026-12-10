@@ -30,9 +30,9 @@ namespace MercadoPago.Resource.Payment
         /// Returned when the request sends the <c>X-Expand-Response-Nodes: gateway.reference</c>
         /// header (see <see cref="MercadoPago.Http.Headers.EXPAND_RESPONSE_NODES"/>). Store
         /// <see cref="NetworkTransactionData.NetworkTransactionId"/> and
-        /// <see cref="NetworkTransactionData.NetworkTransactionLinkId"/> and resend them as
+        /// <see cref="PaymentGatewayReference.NetworkTransactionLinkId"/> and resend them as
         /// <c>point_of_interaction.transaction_data.network_data</c> in the next charge.
         /// </remarks>
-        public NetworkTransactionData Reference { get; set; }
+        public PaymentGatewayReference Reference { get; set; }
     }
 }
