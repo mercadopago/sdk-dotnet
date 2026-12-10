@@ -138,17 +138,6 @@ namespace MercadoPago.Tests.Client.Payment
             Assert.Equal("550e8400-e29b-41d4-a716-446655440000", payment.PointOfInteraction.TransactionData.NetworkData.TransactionLinkId);
         }
 
-        // Legacy shape: the API does not return network_data inside expanded.gateway.reference.
-        // Kept to guarantee NetworkTransactionData.NetworkData still deserializes for 3.8.0 users.
-        [Fact]
-        public void Deserialize_ExpandedGatewayReferenceNetworkData_Success()
-        {
-            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
-                "{\"expanded\":{\"gateway\":{\"reference\":{\"network_data\":{\"transaction_id\":\"ABC123\",\"transaction_link_id\":\"550e8400\"}}}}}");
-
-            Assert.Equal("ABC123", payment.Expanded.Gateway.Reference.NetworkData.TransactionId);
-            Assert.Equal("550e8400", payment.Expanded.Gateway.Reference.NetworkData.TransactionLinkId);
-        }
 
         [Fact]
         public void Deserialize_ExpandedGatewayReferenceFlatNetworkIdentifiers_Success()
@@ -173,6 +162,15 @@ namespace MercadoPago.Tests.Client.Payment
             Assert.Null(payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
         }
 
+
+        [Fact]
+        public void ExpandedGatewayReference_HasOnlyIdentifiersReturnedByTheApi()
+        {
+            var properties = typeof(MercadoPago.Resource.Payment.PaymentGatewayReference).GetProperties();
+
+            Assert.Null(typeof(MercadoPago.Resource.Payment.PaymentGatewayReference).GetProperty("NetworkData"));
+            Assert.Equal(2, properties.Length);
+        }
 
         [Fact]
         public void Serialize_CustomerCardIssuerAndPaymentMethod_Success()
