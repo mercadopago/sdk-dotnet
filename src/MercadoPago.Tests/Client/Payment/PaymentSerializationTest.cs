@@ -173,6 +173,73 @@ namespace MercadoPago.Tests.Client.Payment
         }
 
         [Fact]
+        public void Serialize_CredentialOnFileWithLocation_Success()
+        {
+            var request = new PaymentCreateRequest
+            {
+                PointOfInteraction = new PaymentPointOfInteractionRequest
+                {
+                    Type = "CREDENTIAL_ON_FILE",
+                    SubType = "unscheduled",
+                    Location = new PaymentLocationRequest
+                    {
+                        StateId = "MX-DIF",
+                        Source = "collector",
+                    },
+                    TransactionData = new PaymentTransactionDataRequest
+                    {
+                        FirstTransaction = false,
+                    },
+                },
+            };
+
+            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
+            var pointOfInteraction = document.RootElement.GetProperty("point_of_interaction");
+            var location = pointOfInteraction.GetProperty("location");
+
+            Assert.Equal("MX-DIF", location.GetProperty("state_id").GetString());
+            Assert.Equal("collector", location.GetProperty("source").GetString());
+            Assert.False(pointOfInteraction.GetProperty("transaction_data").TryGetProperty("location", out _));
+        }
+
+        [Fact]
+        public void Serialize_PointOfInteractionWithoutLocation_OmitsLocation()
+        {
+            var request = new PaymentCreateRequest
+            {
+                PointOfInteraction = new PaymentPointOfInteractionRequest
+                {
+                    Type = "CREDENTIAL_ON_FILE",
+                    SubType = "recurring",
+                },
+            };
+
+            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
+
+            Assert.False(document.RootElement.GetProperty("point_of_interaction").TryGetProperty("location", out _));
+        }
+
+        [Fact]
+        public void Serialize_LocationWithOnlyStateId_OmitsSource()
+        {
+            using var document = JsonDocument.Parse(
+                serializer.SerializeToJson(new PaymentLocationRequest { StateId = "AR-B" }));
+
+            Assert.Equal("AR-B", document.RootElement.GetProperty("state_id").GetString());
+            Assert.False(document.RootElement.TryGetProperty("source", out _));
+        }
+
+        [Fact]
+        public void Deserialize_PointOfInteractionLocation_Success()
+        {
+            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
+                "{\"point_of_interaction\":{\"type\":\"CREDENTIAL_ON_FILE\",\"location\":{\"state_id\":\"CO-DC\",\"source\":\"store\"}}}");
+
+            Assert.Equal("CO-DC", payment.PointOfInteraction.Location.StateId);
+            Assert.Equal("store", payment.PointOfInteraction.Location.Source);
+        }
+
+        [Fact]
         public void Serialize_CustomerCardIssuerAndPaymentMethod_Success()
         {
             var json = serializer.SerializeToJson(new CustomerCardCreateRequest

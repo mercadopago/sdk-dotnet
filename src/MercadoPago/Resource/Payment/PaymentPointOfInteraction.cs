@@ -39,5 +39,11 @@
         /// <seealso cref="PaymentTransactionData"/>
         public PaymentTransactionData TransactionData { get; set; }
 
+        /// <summary>
+        /// Location recorded for the payment (state or province and its source), when present.
+        /// </summary>
+        /// <seealso cref="PaymentLocation"/>
+        public PaymentLocation Location { get; set; }
+
     }
 }

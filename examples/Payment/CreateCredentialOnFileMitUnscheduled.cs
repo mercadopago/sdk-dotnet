@@ -29,6 +29,8 @@ internal class CreateCredentialOnFileMitUnscheduledExample
             {
                 Type = "CREDENTIAL_ON_FILE",
                 SubType = "unscheduled",
+                // Optional: send only when your tax classification depends on the payment's state or province.
+                // Location = new PaymentLocationRequest { StateId = "AR-B", Source = "collector" },
                 TransactionData = new PaymentTransactionDataRequest
                 {
                     FirstTransaction = false,
