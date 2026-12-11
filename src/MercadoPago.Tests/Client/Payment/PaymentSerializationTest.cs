@@ -138,14 +138,105 @@ namespace MercadoPago.Tests.Client.Payment
             Assert.Equal("550e8400-e29b-41d4-a716-446655440000", payment.PointOfInteraction.TransactionData.NetworkData.TransactionLinkId);
         }
 
+
         [Fact]
-        public void Deserialize_ExpandedGatewayReferenceNetworkData_Success()
+        public void Deserialize_ExpandedGatewayReferenceFlatNetworkIdentifiers_Success()
         {
             var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
-                "{\"expanded\":{\"gateway\":{\"reference\":{\"network_data\":{\"transaction_id\":\"ABC123\",\"transaction_link_id\":\"550e8400\"}}}}}");
+                "{\"id\":1,\"status\":\"approved\",\"point_of_interaction\":null,\"expanded\":{\"gateway\":{\"reference\":{\"network_transaction_id\":\"MDSNGCVWM0917\",\"network_transaction_link_id\":\"Io20sTh_QtWjHMkJ047gmw\"}}}}");
 
-            Assert.Equal("ABC123", payment.Expanded.Gateway.Reference.NetworkData.TransactionId);
-            Assert.Equal("550e8400", payment.Expanded.Gateway.Reference.NetworkData.TransactionLinkId);
+            Assert.Null(payment.PointOfInteraction);
+            Assert.NotNull(payment.Expanded?.Gateway?.Reference);
+            Assert.Equal("MDSNGCVWM0917", payment.Expanded.Gateway.Reference.NetworkTransactionId);
+            Assert.Equal("Io20sTh_QtWjHMkJ047gmw", payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
+        }
+
+        [Fact]
+        public void Deserialize_ExpandedGatewayReferenceWithoutLinkId_Success()
+        {
+            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
+                "{\"expanded\":{\"gateway\":{\"reference\":{\"network_transaction_id\":\"VISA123\"}}}}");
+
+            Assert.NotNull(payment.Expanded?.Gateway?.Reference);
+            Assert.Equal("VISA123", payment.Expanded.Gateway.Reference.NetworkTransactionId);
+            Assert.Null(payment.Expanded.Gateway.Reference.NetworkTransactionLinkId);
+        }
+
+
+        [Fact]
+        public void ExpandedGatewayReference_HasOnlyIdentifiersReturnedByTheApi()
+        {
+            var properties = typeof(MercadoPago.Resource.Payment.PaymentGatewayReference).GetProperties();
+
+            Assert.Null(typeof(MercadoPago.Resource.Payment.PaymentGatewayReference).GetProperty("NetworkData"));
+            Assert.Equal(2, properties.Length);
+        }
+
+        [Fact]
+        public void Serialize_CredentialOnFileWithLocation_Success()
+        {
+            var request = new PaymentCreateRequest
+            {
+                PointOfInteraction = new PaymentPointOfInteractionRequest
+                {
+                    Type = "CREDENTIAL_ON_FILE",
+                    SubType = "unscheduled",
+                    Location = new PaymentLocationRequest
+                    {
+                        StateId = "MX-DIF",
+                        Source = "collector",
+                    },
+                    TransactionData = new PaymentTransactionDataRequest
+                    {
+                        FirstTransaction = false,
+                    },
+                },
+            };
+
+            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
+            var pointOfInteraction = document.RootElement.GetProperty("point_of_interaction");
+            var location = pointOfInteraction.GetProperty("location");
+
+            Assert.Equal("MX-DIF", location.GetProperty("state_id").GetString());
+            Assert.Equal("collector", location.GetProperty("source").GetString());
+            Assert.False(pointOfInteraction.GetProperty("transaction_data").TryGetProperty("location", out _));
+        }
+
+        [Fact]
+        public void Serialize_PointOfInteractionWithoutLocation_OmitsLocation()
+        {
+            var request = new PaymentCreateRequest
+            {
+                PointOfInteraction = new PaymentPointOfInteractionRequest
+                {
+                    Type = "CREDENTIAL_ON_FILE",
+                    SubType = "recurring",
+                },
+            };
+
+            using var document = JsonDocument.Parse(serializer.SerializeToJson(request));
+
+            Assert.False(document.RootElement.GetProperty("point_of_interaction").TryGetProperty("location", out _));
+        }
+
+        [Fact]
+        public void Serialize_LocationWithOnlyStateId_OmitsSource()
+        {
+            using var document = JsonDocument.Parse(
+                serializer.SerializeToJson(new PaymentLocationRequest { StateId = "AR-B" }));
+
+            Assert.Equal("AR-B", document.RootElement.GetProperty("state_id").GetString());
+            Assert.False(document.RootElement.TryGetProperty("source", out _));
+        }
+
+        [Fact]
+        public void Deserialize_PointOfInteractionLocation_Success()
+        {
+            var payment = serializer.DeserializeFromJson<MercadoPago.Resource.Payment.Payment>(
+                "{\"point_of_interaction\":{\"type\":\"CREDENTIAL_ON_FILE\",\"location\":{\"state_id\":\"CO-DC\",\"source\":\"store\"}}}");
+
+            Assert.Equal("CO-DC", payment.PointOfInteraction.Location.StateId);
+            Assert.Equal("store", payment.PointOfInteraction.Location.Source);
         }
 
         [Fact]

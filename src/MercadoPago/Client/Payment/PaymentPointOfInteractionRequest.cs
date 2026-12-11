@@ -32,5 +32,12 @@ namespace MercadoPago.Client.Payment
         /// <seealso cref="PaymentTransactionDataRequest"/>
         public PaymentTransactionDataRequest TransactionData { get; set; }
 
+        /// <summary>
+        /// Optional location of the payment (state or province and its source).
+        /// When <c>null</c>, the field is not sent.
+        /// </summary>
+        /// <seealso cref="PaymentLocationRequest"/>
+        public PaymentLocationRequest Location { get; set; }
+
     }
 }
